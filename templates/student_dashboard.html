@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>{{ student_name }}'s Student Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #495057;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            min-height: 100vh;
+            
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #ffffff;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            flex-shrink: 0;
+        }
+
+        .logo {
+            color: #6a0dad;
+            font-size: 1.5em;
+            font-weight: 700;
+            text-align: center;
+            padding: 0 20px 30px;
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: #6a0dad;
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-list a {
+            display: flex;
+            align-items: center;
+            padding: 12px 30px;
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 0.95em;
+            transition: all 0.2s ease-in-out;
+            border-left: 5px solid transparent;
+        }
+
+        .nav-list a i {
+            margin-right: 12px;
+            font-size: 1.2em;
+        }
+        .nav-list a:hover {
+            background-color: #f8f9fa;
+            color: #495057;
+            border-left: 5px solid #6a0dad;
+        }
+        .nav-list a i:hover{
+            color: #6a0dad;
+        }
+        .main-content {
+            flex-grow: 1;
+            padding: 40px;
+            background-color: #ffffff;
+            overflow-y: auto;
+        }
+        .welcome-box{
+            background-color: #a47fe0;
+            padding: 30px;
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 15px rgba(164, 127, 224, 0.3);
+        }
+        .welcome-box h2 {
+            margin: 0 0 5px;
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+        .dashboard-grid{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            justify-content: center;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        .card{
+            background-color: #ffffff;
+           
+            height: 150px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction:column;
+            align-items: center;
+            justify-content: center;
+             text-align: center;
+             transition: transform 0.2s;
+        }
+        .card:hover{
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .card-icon{
+            font-size: 2.5em;
+            color: #6a0dad;
+            margin-bottom: 10px;
+        }
+        .card-info h3{
+            margin: 0;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #6c757d;
+        }
+        .card-info p{
+            margin: 0;
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #495057;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <a href=""><i class="fas fa-graduation-cap"></i>Student Portal</a>
+        </div>
+        <ul class="nav-list">
+            <li class="active"><a href=""><i class="fa-solid fa-house-chimney"></i>Dashboard</a></li>
+              <li><a href="{% url 'profile' %}"><i class="fa-solid fa-eye"></i> Profile</a></li>
+            <li><a href="{% url 'student_edit' %}"><i class="fa-solid fa-gear"></i> Edit Profile</a></li>
+            <li><a href="{% url 'student_leave' %}"><i class="fa-solid fa-person-walking-arrow-right"></i> Apply Leave</a></li>
+            <li><a href="{% url 'student_leave_status' %}"><i class="fa-solid fa-list-check"></i> Leave Status</a></li>
+            <li><a href="{% url 'student_logout' %}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            <li><a href="{% url 'student_delete' %}"><i class="fa-solid fa-trash"></i> Delete</a></li>
+        </ul>
+
+
+    </div>
+
+
+   <div class="main-content">
+    <div class="welcome-box">
+        <div class="welcome-text">
+            <h2>Welcome, {{ student_name }}</h2>
+            
+
+        </div>
+
+    </div>
+
+
+
+    <div class="dashboard-grid">
+        <div class="card">
+             <i class="fa-solid fa-chalkboard card-icon"></i>
+             <div class="card-info">
+                <h3>courses enrolled</h3>
+              
+
+             </div>
+
+        </div>
+               <div class="card">
+                <i class="fa-solid fa-clipboard-user card-icon"></i>
+                <div class="card-info">
+                    <h3>
+                        Avg.marks
+                    </h3>
+                  
+
+                </div>
+                    
+
+               </div>
+
+             <div class="card">
+                 <i class="fa-solid fa-wallet card-icon"></i>
+                 <div class="card-info">
+                        <h3>pending fees</h3>
+                 </div>
+
+             </div>
+  
+    </div>
+    
+
+
+
+
+
+
+
+</body>
+</html>

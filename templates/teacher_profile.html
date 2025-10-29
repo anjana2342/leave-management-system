@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ teacher_details.teacher_name }}'s Profile</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      color: #495057;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background-color: #fff;
+      padding: 20px 0;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+      flex-shrink: 0;
+    }
+
+    .logo {
+      color: #6a0dad;
+      font-size: 1.5em;
+      font-weight: 700;
+      text-align: center;
+      padding: 0 20px 30px;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      padding: 12px 30px;
+      color: #6c757d;
+      text-decoration: none;
+      font-size: 0.95em;
+      transition: all 0.2s ease-in-out;
+      border-left: 5px solid transparent;
+    }
+
+    .nav-list a i {
+      margin-right: 12px;
+      font-size: 1.2em;
+    }
+
+    .nav-list a:hover {
+      color: #6a0dad;
+      background-color: #f8f0ff;
+    }
+
+    .nav-list .active a {
+      color: #6a0dad;
+      background-color: #f8f0ff;
+      font-weight: 600;
+      border-left-color: #a47fe0;
+    }
+
+    /* Main area */
+    .main-content {
+      flex-grow: 1;
+      padding: 40px;
+    }
+
+    .profile-card {
+      background-color: #fff;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+      max-width: 600px;
+      margin: 40px auto;
+    }
+
+    .profile-card h3 {
+      color: #6a0dad;
+      font-size: 1.4em;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .profile-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .profile-table th,
+    .profile-table td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .profile-table th {
+      color: #6a0dad;
+      width: 40%;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      background-color: #6a0dad;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #8c3aed;
+    }
+
+    .alert-box {
+      background-color: #e9f7ef;
+      color: #1b5e20;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 500;
+      margin: 15px auto 25px;
+      max-width: 600px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      animation: fadeIn 0.6s ease;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">
+      <i class="fa-solid fa-chalkboard-teacher"></i> Teacher Portal
+    </div>
+    <ul class="nav-list">
+      <li><a href="{% url 'teacher_dashboard' %}"><i class="fa-solid fa-house-chimney"></i> Dashboard</a></li>
+      <li class="active"><a href="{% url 'teacher_profile' %}"><i class="fa-solid fa-user"></i> Profile</a></li>
+      <li><a href="{% url 'teacher_edit' %}"><i class="fa-solid fa-gear"></i> Edit Profile</a></li>
+     
+     
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="profile-card">
+      <h3>Teacher Profile Details</h3>
+      <table class="profile-table">
+        <tr>
+          <th>ID:</th>
+          <td>{{ teacher_details.id }}</td>
+        </tr>
+        <tr>
+          <th>Name:</th>
+          <td>{{ teacher_details.teacher_name }}</td>
+        </tr>
+        <tr>
+          <th>Email:</th>
+          <td>{{ teacher_details.teacher_email }}</td>
+        </tr>
+        <tr>
+          <th>Department:</th>
+          <td>{{ teacher_details.teacher_department }}</td>
+        </tr>
+        <tr>
+          <th>Subject:</th>
+          <td>{{ teacher_details.teacher_subject }}</td>
+        </tr>
+        <tr>
+          <th>Phone Number:</th>
+          <td>{{ teacher_details.teacher_phone_number }}</td>
+        </tr>
+        <tr>
+          <th>Username:</th>
+          <td>{{ teacher_details.teacher_username }}</td>
+        </tr>
+        <tr>
+          <th>Password:</th>
+          <td>{{ teacher_details.teacher_password }}</td>
+        </tr>
+      </table>
+
+      {% if messages %}
+      <div class="alert-box">
+        {% for message in messages %}
+          {{ message }}
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div style="text-align: center;">
+        <a href="{% url 'teacher_dashboard' %}" class="back-btn">
+          <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

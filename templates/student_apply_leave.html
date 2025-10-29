@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Leave</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+       body {
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          background-color: #12091e;
+          color: #e0e0e0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 40px 20px;
+          margin: 0;
+          min-height: 100vh;
+        }
+         nav {
+      width: 100%;
+      background-color: #3f2066;
+      padding: 10px 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #b794f6;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .logo:hover{
+      color: #ffd700;
+    }
+
+    .logo i {
+      margin-right: 8px;
+      color: #b394ee;
+      font-size: 1.3rem;
+    }
+
+    .logo i:hover {
+      color: #ffd700;
+    }
+        .nav-links{
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            text-align:end;
+            padding-right: 40px;
+            flex-grow: 1;
+        }
+              .nav-links >li {
+            display: inline-block;
+            position: relative;
+            margin-right: 0 15px;
+           
+        }
+        a{
+            text-decoration: none;
+            padding: 8px 12px;
+            display: block;
+            color: rgb(237, 234, 234);
+            transition: color 0.3s, background-color 0.3s ease;
+            font-size: 18px;
+        }
+        a:hover{
+            color: #ffd700;
+            background-color: transparent;
+        }
+        li .active a:hover{
+            color: #b794f6;
+            position: relative;
+        }
+
+        li.active a::after,li:hover >a::after{
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            height: 3px;
+            left: 0;
+            width: 100%;
+            background: #b794f6;
+            transition: width 0.3s;
+        }
+        li.active:hover > a::after{
+            background: #ffd;
+        }
+
+        form {
+          background-color: #1a0f2b;
+          padding: 40px;
+          border-radius: 12px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+          width: 100%;
+          max-width: 500px;
+          border: 1px solid #3f2066;
+        }
+        h2 {
+          color: #b794f6;
+          text-align: center;
+          margin-bottom: 30px;
+          font-weight: 600;
+          font-size: 2em;
+        }
+        label {
+          display: block;
+          margin-bottom: 8px;
+          font-weight: 500;
+          color: #d1c4e9;
+          text-transform: capitalize;
+        }
+        .form-l {
+          margin-bottom: 20px;
+        }
+        input[type="text"],
+        input[type="date"],
+        textarea,
+        select {
+          width: 100%;
+          padding: 12px;
+          border: 1px solid #3f2066;
+          border-radius: 6px;
+          background-color: #2b1a43;
+          color: #e0e0e0;
+          box-sizing: border-box;
+          font-size: 1em;
+          transition: border-color 0.3s ease, box-shadow 0.3s ease;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          appearance: none;
+        }
+        input:focus,
+        select:focus,
+        textarea:focus {
+          border-color: #b794f6;
+          box-shadow: 0 0 8px rgba(183, 148, 246, 0.6);
+          outline: none;
+        }
+        button[type="submit"] {
+          width: 100%;
+          padding: 12px;
+          background-color: #3f2066;
+          color: #fff;
+          border: none;
+          border-radius: 6px;
+          font-size: 1em;
+          font-weight: bold;
+          cursor: pointer;
+          margin-top: 15px;
+          transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        button[type="submit"]:hover {
+          background-color: #a47fe0;
+          transform: translateY(-2px);
+        }
+        button[type="submit"]:active {
+          transform: translateY(0);
+        }
+
+        .back-btn {
+          display: inline-block;
+          text-decoration: none;
+          color: #b794f6;
+          font-weight: bold;
+          margin-top: 20px;
+          text-align: center;
+        }
+        .message{
+          background-color: #6ddf6d;
+          color: #12091e;
+          padding: 12px 20px;
+          border-radius: 8px;
+          margin-bottom: 20px;
+          width: 100%;
+          max-width: 500px;
+          text-align: center;
+          font-weight: 600;
+        }
+        
+    </style>
+</head>
+<body>
+  
+ <nav>
+    <a href="{% url 'home' %}" class="logo">
+      <i class="fa-solid fa-book-open"></i> Leave Management
+    </a>
+    <ul class="nav-links">
+      <li class="active">
+        <a href="{% url 'student_dashboard' %}">Dashboard</a>
+      </li>
+    </ul>
+
+  </nav>
+
+    <h2>Apply for Leave</h2>
+      {% for message in messages %}
+    <div class="message {{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+    <form method="POST">
+        {% csrf_token %}
+
+       <div class="form-l">
+    <label for="roll_no">Roll No / ID:</label>
+    <input type="text" id="roll_no" value="{{ student_details.id }}" readonly>
+</div>
+
+        <div class="form-l">
+            <label for="subject">Subject:</label>
+            <input type="text" name="subject" id="subject" required>
+        </div>
+
+        <div class="form-l">
+            <label for="reason">Reason:</label>
+            <textarea name="reason" id="reason" rows="4" required></textarea>
+        </div>
+
+        <div class="form-l">
+            <label for="from_date">From Date:</label>
+            <input type="date" name="from_date" id="from_date" required>
+        </div>
+
+        <div class="form-l">
+            <label for="to_date">To Date:</label>
+            <input type="date" name="to_date" id="to_date" required>
+        </div>
+
+        <button type="submit">Apply Leave</button>
+        <!-- <a href="{% url 'student_dashboard' %}" class="back-btn">Back to Dashboard</a> -->
+    </form>
+</body>
+</html>

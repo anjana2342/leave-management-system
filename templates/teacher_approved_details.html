@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+         body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #12091e;
+      color: #e0e0e0;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+       nav {
+      width: 100%;
+      background-color: #3f2066;
+      padding: 10px 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #b794f6;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .logo:hover{
+      color: #ffd700;
+    }
+
+    .logo i {
+      margin-right: 8px;
+      color: #b394ee;
+      font-size: 1.3rem;
+    }
+
+    .logo i:hover {
+      color: #ffd700;
+    }
+
+    h2 {
+      color: #b794f6;
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 600;
+      font-size: 2em;
+    }
+      
+    .main{
+      width: 100%;
+      max-width: 900px;
+      margin-top: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 900px;
+      border-collapse: collapse;
+      background-color: #1a0f2b;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #3f2066;
+      color: #e0e0e0;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.9em;
+    }
+
+    tr:nth-child(even) {
+      background-color: #2b1a43;
+    }
+
+    tr:nth-child(odd) {
+      background-color: #241437;
+    }
+
+    td {
+      border-bottom: 1px solid #3f2066;
+      font-size: 0.95em;
+    }
+
+    tr:hover {
+      background-color: #3f2066;
+      transition: background-color 0.3s ease;
+    }
+
+    td[colspan="5"] {
+      text-align: center;
+      color: #b794f6;
+      font-style: italic;
+    }
+
+    .status {
+      font-weight: bold;
+      padding: 6px 10px;
+      border-radius: 6px;
+      text-align: center;
+      display: inline-block;
+    }
+
+    .status.pending {
+      background-color: #b794f6;
+      color: #12091e;
+    }
+
+    .status.approved {
+      background-color: #6ddf6d;
+      color: #12091e;
+    }
+
+    .status.rejected {
+      background-color: #e05b5b;
+      color: #fff;
+    }
+.back-btn {
+      display: inline-block;
+      margin-top: 30px;
+      background-color: #6a0dad;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #8c3aed;
+    }
+    .action-btn {
+  padding: 6px 12px;
+  margin: 4px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.action-btn.approve {
+  background-color: #4caf50;
+  color: white;
+}
+
+.action-btn.reject {
+  background-color: #e53935;
+  color: white;
+}
+
+.action-btn:hover {
+  opacity: 0.9;
+}
+.back-btn {
+      display: inline-block;
+      text-decoration: none;
+      color: #b794f6;
+      font-weight: bold;
+      margin-top: 20px;
+      text-align: center;
+      width: 20%;
+    }
+    @media (max-width: 768px) {
+      table, th, td {
+        font-size: 0.85em;
+      }
+      th, td {
+        padding: 10px;
+      }
+    }
+    </style>
+</head>
+<body>
+
+
+ <nav>
+    <a href="{% url 'home' %}" class="logo">
+      <i class="fa-solid fa-book-open"></i> Leave Management
+    </a>
+
+  </nav>
+
+
+
+
+
+
+<div class="main">
+  <h2>Approved Leaves</h2>
+    <table>
+    <tr>
+        <th>Student Name</th>
+        <th>Leave From</th>
+        <th>Leave To</th>
+        <th>Reason</th>
+        <th>approved date</th>
+        <th>Status</th>
+    </tr>
+    {% for leave in approved_leaves %}
+    <tr>
+        <td>{{ leave.student.student_name }}</td>
+        <td>{{ leave.from_date }}</td>
+        <td>{{ leave.to_date }}</td>
+        <td>{{ leave.reason }}</td>
+        <td>{{ leave.approved_date }}</td>
+        <td>{{ leave.status }}</td>
+    </tr>
+    {% endfor %}
+
+    </table>
+    <a href="{% url 'teacher_dashboard' %}" class="back-btn"> Back to Dashboard</a>
+</div>
+</body>
+</html>

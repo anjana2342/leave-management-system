@@ -1,0 +1,320 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Registration</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    /* ---------- NAVBAR ---------- */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      margin: 0;
+      padding: 0;
+      background-color: #1a0f2b;
+      background-image: linear-gradient(rgba(26,15,43,0.7),rgba(26,15,43,0.9)),url("{% static 'images/bg.jpg' %}");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    nav {
+      background-color: #3f2066;
+      padding: 10px 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #b794f6;
+      text-decoration: none;
+      white-space: nowrap;
+      margin-right: 40px;
+    }
+
+    .logo i {
+      margin-right: 9px;
+      color: #b394ee;
+      font-size: 1.3rem;
+    }
+
+    .logo i:hover {
+      color: #ffd700;
+    }
+
+    ul.menu {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+
+    ul.menu li {
+      margin-left: 20px;
+    }
+
+    ul.menu a {
+      text-decoration: none;
+      padding: 8px 12px;
+      display: block;
+      color: rgb(237, 234, 234);
+      font-size: 18px;
+      transition: color 0.3s, background-color 0.3s ease;
+    }
+
+    ul.menu a:hover {
+      color: #ffd700;
+    }
+
+    li.active a {
+      color: #b794f6;
+      border-bottom: 3px solid #b794f6;
+      padding-bottom: 9px;
+    }
+
+    /* ---------- FORM SECTION ---------- */
+    .form-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 60px 20px;
+    }
+
+    form {
+      background-color: #1a0f2b;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-width: 500px;
+      border: 1px solid #3f2066;
+    }
+
+    h2 {
+      color: #b794f6;
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 600;
+      font-size: 2em;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #d1c4e9;
+      text-transform: capitalize;
+    }
+
+    .form-l {
+      margin-bottom: 20px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #3f2066;
+      border-radius: 6px;
+      background-color: #2b1a43;
+      color: #e0e0e0;
+      box-sizing: border-box;
+      font-size: 1em;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      appearance: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #b794f6;
+      box-shadow: 0 0 8px rgba(183, 148, 246, 0.6);
+      outline: none;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #3f2066;
+      color: #1a0f2b;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #a47fe0;
+      transform: translateY(-2px);
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      background-color: #6a0dad;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s;
+      text-align: center;
+    }
+
+    .back-btn:hover {
+      background-color: #8c3aed;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1em;
+      font-weight: 500;
+      padding: 10px 20px;
+    }
+
+    .success {
+      color: #4caf50;
+      font-weight: bold;
+    }
+
+    .error {
+      color: #f44336;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+      {% if success %}
+      <p class="message success">{{ success }}</p>
+    {% endif %}
+    {% if error %}
+      <p class="message error">{{ error }}</p>
+    {% endif %}
+ 
+  <nav>
+    <a href="{% url 'home' %}" class="logo">
+      <i class="fa-solid fa-book-open"></i> Leave Management
+    </a>
+    <ul class="menu">
+      <li class="active"><a href="{% url 'home' %}">Home</a></li>
+   
+    </ul>
+  </nav>
+
+  
+  <div class="form-container">
+    <h2>Teacher Registration</h2>
+    <form action="" method="POST">
+      {% csrf_token %}
+      <div class="form-l">
+        <label>Name:</label>
+        <input type="text" name="teacher_name" placeholder="Enter your name" required />
+      </div>
+
+      <div class="form-l">
+        <label>Email:</label>
+        <input type="email" name="teacher_email" placeholder="Enter your email" required />
+      </div>
+
+      <div class="form-l">
+        <label>Department:</label>
+        <select name="teacher_department" required>
+          <option value="">Select Department</option>
+          <option value="CSE">CSE</option>
+          <option value="CIVIL">CIVIL</option>
+          <option value="EC">EC</option>
+          <option value="EEE">EEE</option>
+          <option value="AUTO">AUTO</option>
+          <option value="MECH">MECH</option>
+        </select>
+      </div>
+
+      <div class="form-l">
+        <label>Subject:</label>
+        <input type="text" name="teacher_subject" placeholder="Enter your subject" required />
+      </div>
+
+      <div class="form-l">
+        <label>Phone Number:</label>
+        <input type="text" name="teacher_phone_number" placeholder="Enter your phone number" required />
+      </div>
+
+      <div class="form-l">
+        <label>Username:</label>
+        <input type="text" name="teacher_username" placeholder="Choose a username" required />
+      </div>
+
+      <div class="form-l">
+        <label>Password:</label>
+        <input type="password" name="teacher_password" placeholder="Enter your password" required />
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <a href="{% url 'teacher_login' %}" class="back-btn">
+      <i class="fa-solid fa-arrow-right"></i> Login
+    </a>
+
+
+  </div>
+</body>
+</html>
+        <script>
+          document.addEventListener('DOMContentLoaded',function(){
+            const form = document.querySelector('form');
+
+            form.addEventListener('submit',function(e){
+              let error ='';
+
+              if (form.teacer_name.value.trim() === ''){
+                error += 'Full name is required\n';
+                
+              }
+
+              if(form.teacher_email.value.trim() === ''){
+                error += 'email is required\n'
+              }
+              if(form.teacher_subject.value.trim() === ''){
+                error += 'subject is required\n'
+
+              }
+              if(form.teacher_department.value === ''){
+                error += 'please select a department\n'
+              }
+
+              if (!/^\d{10}$/.test(form.teacher_phone_number.value.trim())) {
+                  error += 'Phone number must be 10 digits.\n';
+              }
+
+              if(form.teacher_username.value.trim() === ''){
+                error += 'username is required\n'
+              }
+              if(form.teacher_password.value.trim().length <6){
+                error += 'password must be atleast 6 characters\n'
+              }
+              if (error) {
+                    e.preventDefault();
+                     alert(error);
+              }
+            })
+
+
+          })
+
+
+</script>

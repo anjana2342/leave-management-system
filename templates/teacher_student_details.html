@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students List</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #12091e;
+      color: #e0e0e0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      margin: 0;
+      min-height: 100vh;
+    }
+           nav {
+      width: 100%;
+      background-color: #3f2066;
+      padding: 10px 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #b794f6;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .logo:hover{
+      color: #ffd700;
+    }
+
+    .logo i {
+      margin-right: 8px;
+      color: #b394ee;
+      font-size: 1.3rem;
+    }
+
+    .logo i:hover {
+      color: #ffd700;
+    }
+
+    h2 {
+      color: #b794f6;
+      text-align: center;
+      font-weight: 600;
+      font-size: 2em;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+
+    table {
+      width: 90%;
+      max-width: 900px;
+      border-collapse: collapse;
+      background-color: #1a0f2b;
+      border: 1px solid #3f2066;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid #3f2066;
+    }
+
+    th {
+      background-color: #3f2066;
+      color: #d1c4e9;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 0.9em;
+      letter-spacing: 0.5px;
+    }
+
+    tr:hover {
+      background-color: #2b1a43;
+      transition: background-color 0.3s ease;
+    }
+
+    td {
+      color: #e0e0e0;
+      font-size: 0.95em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .no-data {
+      text-align: center;
+      color: #aaa;
+      padding: 20px;
+      font-style: italic;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 30px;
+      background-color: #6a0dad;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #8c3aed;
+    }
+  </style>
+</head>
+<body>
+
+
+ <nav>
+    <a href="{% url 'home' %}" class="logo">
+      <i class="fa-solid fa-book-open"></i> Leave Management
+    </a>
+
+  </nav>
+
+
+
+
+
+
+
+  <h2>Students List</h2>
+
+  <table>
+    <tr>
+      <th>Student Name</th>
+      <th>Email</th>
+      <th>Department</th>
+      <th>Roll Number</th>
+      <th>Username</th>
+      <th>Phone Number</th>
+    </tr>
+    {% for student in students_details %}
+    <tr>
+      <td>{{ student.student_name }}</td>
+      <td>{{ student.student_email }}</td>
+      <td>{{ student.student_department }}</td>
+      <td>{{ student.id }}</td>
+      <td>{{ student.username }}</td>
+      <td>{{ student.phone_number }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6" class="no-data">No students found.</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <a href="{% url 'teacher_dashboard' %}" class="back-btn">← Back to Dashboard</a>
+</body>
+</html>

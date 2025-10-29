@@ -1,0 +1,214 @@
+
+ {% load static %}             <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            margin: 0;
+            padding: 0;
+            background-color: #1a0f2b;
+            background-image: linear-gradient(rgba(26,15,43,0.7),rgba(26,15,43,0.9)),url("{% static 'images/bg.jpg' %}");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            /* min-height: 100vh;
+            display: flex;
+            flex-direction: column; */
+        
+        }
+        nav{
+            background-color: #3f2066;
+            padding: 10px 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo{
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #b794f6;
+            text-decoration: none;
+            white-space: nowrap;
+            margin-right: 40px;
+        }
+        .logo i {
+            margin-right: 9px; 
+            color: #b394ee;
+            font-size: 1.3rem;
+        }
+        .logo i:hover{
+            color: #ffd700;
+        }
+        .nav-links{
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            /* padding-right: 20px; */
+            flex-grow: 1;
+        }
+              .nav-links >li {
+            display: inline-block;
+            position: relative;
+            margin-right: 0 15px;
+           
+        }
+        a{
+            text-decoration: none;
+            padding: 8px 12px;
+            display: block;
+            color: rgb(237, 234, 234);
+            transition: color 0.3s, background-color 0.3s ease;
+            font-size: 18px;
+        }
+        a:hover{
+            color: #ffd700;
+            background-color: transparent;
+        }
+        li .active a:hover{
+            color: #b794f6;
+            position: relative;
+        }
+
+        li.active a::after,li:hover >a::after{
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            height: 3px;
+            left: 0;
+            width: 100%;
+            background: #b794f6;
+            transition: width 0.3s;
+        }
+        li.active:hover > a::after{
+            background: #ffd;
+        }
+        .dropdowns{
+            display: none;
+            position: absolute;
+            background: #5a3e87;
+            min-width: 120px;
+            top: 100%;
+            left: 0;
+            z-index: 10;
+            border:none;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translate(10px);
+            border-radius: 5px;
+            overflow: hidden;
+            
+        }
+        .dropdowns a{
+           padding: 10px 15px;
+           transition: background-color 0.3s ease,color 0.2s ease;
+        }
+       .dropdowns a:hover{
+            background-color: #725a9f;
+            color: #ffd700;
+
+        }
+        .dropdown:hover .dropdowns{
+            opacity: 1;
+            display: block;
+            visibility: visible;
+            transform: translateY(0);
+        }
+         li .active a{
+            
+            color: #b794f6;
+            border-bottom: 3px solid #b794f6;
+            padding-bottom: 9px;
+         }
+        .main h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #b794f6; 
+            text-align: center;
+           
+            margin-top: 180px;
+            margin-bottom: 20px;
+        }
+
+      .main  p {
+            font-size: 1.3rem;
+            color: #d1c4e9; 
+            max-width: 800px; 
+            margin: 0 auto 50px auto;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+          footer {
+            background-color: #3f2066;
+            color: #d1c4e9;
+            text-align: center;
+            padding: 15px 40px;
+            font-size: 0.95rem;
+            margin-top: auto;
+            box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.3);
+           
+        }
+        footer a {
+            color: #b794f6;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="" class="logo"> <i class="fa-solid fa-book-open"></i>Leave Management</a>
+        <ul class="nav-links">
+            <li  class="active"><a href="{% url 'home' %}">Home</a></li>
+              
+            
+
+            <li class="dropdown" >
+                <a href="#">Register</a>
+                <div class="dropdowns">
+                    <a href="{% url 'student_register' %}">student</a>
+                    <a href="{% url 'teacher_register' %}">teacher</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="#">Login</a>
+                <div class="dropdowns">
+                    <a href="{% url 'student_login' %}">student</a>
+                    <a href="{% url 'teacher_login' %}">teacher</a>
+
+                </div>
+            
+            </li>
+        </ul>
+
+    </nav>
+
+   <div class="main">
+    <h1>Welcome to Leave Managemenet System</h1>
+    <p>Manage your leave requests efficiently with our streamlined system. 
+        Students and teachers can easily apply for leave, track approvals, and maintain attendance records all in one place.</p>
+
+   </div> 
+     
+
+
+        <!-- <footer>
+        @ 2025 Leave Management System | Designed by <a href="#">Anjana Suresh</a>
+    </footer> -->
+      
+      
+</body>
+      
+</html>
+  
